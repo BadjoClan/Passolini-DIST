@@ -1,7 +1,7 @@
 --[[
     Passolini HUB -- point d'entree unique
     Genere automatiquement par VoidPusher, ne pas editer a la main.
-    Build: 2026-12-04 10:01:05
+    Build: 2026-12-05 10:37:45
 ]]
 
 local UI_URL  = "https://raw.githubusercontent.com/csgo1compte-cloud/RayVoidUi/refs/heads/main/RayVoid"
@@ -16,6 +16,7 @@ local MAP = {
 	["10701622575"] = {{n="Steal-an-Anime-Pack",u="https://raw.githubusercontent.com/BadjoClan/Passolini-DIST/main/Steal-an-Anime-Pack"}},
 	["10708913337"] = {{n="Anime-Dice",u="https://raw.githubusercontent.com/BadjoClan/Passolini-DIST/main/Anime-Dice"}},
 	["10740316645"] = {{n="My-Anime-Mine",u="https://raw.githubusercontent.com/BadjoClan/Passolini-DIST/main/My-Anime-Mine"}},
+	["10759534802"] = {{n="Roll-Army-to-Fight!",u="https://raw.githubusercontent.com/BadjoClan/Passolini-DIST/main/Roll-Army-to-Fight!"}},
 	["10765288803"] = {{n="Break-and-Steal-an-Egg",u="https://raw.githubusercontent.com/BadjoClan/Passolini-DIST/main/Break-and-Steal-an-Egg"}},
 	["10766468833"] = {{n="Cut-a-Rock",u="https://raw.githubusercontent.com/BadjoClan/Passolini-DIST/main/Cut-a-Rock"}},
 	["10766620257"] = {{n="Bike-For-Egg",u="https://raw.githubusercontent.com/BadjoClan/Passolini-DIST/main/Bike-For-Egg"}},
