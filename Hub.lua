@@ -1,7 +1,7 @@
 --[[
     Passolini HUB -- point d'entree unique
     Genere automatiquement par VoidPusher, ne pas editer a la main.
-    Build: 2026-12-08 12:58:53
+    Build: 2026-12-08 13:25:37
 ]]
 
 local UI_URL  = "https://raw.githubusercontent.com/csgo1compte-cloud/RayVoidUi/refs/heads/main/RayVoid"
