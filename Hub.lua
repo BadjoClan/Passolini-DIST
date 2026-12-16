@@ -1,7 +1,7 @@
 --[[
     Passolini HUB -- point d'entree unique
     Genere automatiquement par VoidPusher, ne pas editer a la main.
-    Build: 2026-12-15 11:24:09
+    Build: 2026-12-16 12:42:57
 ]]
 
 local UI_URL  = "https://raw.githubusercontent.com/csgo1compte-cloud/RayVoidUi/refs/heads/main/RayVoid"
@@ -36,6 +36,7 @@ local MAP = {
 	["10774649708"] = {{n="Chop-a-Tree-and-Grow-an-Egg",u="https://raw.githubusercontent.com/BadjoClan/Passolini-DIST/main/Chop-a-Tree-and-Grow-an-Egg"}},
 	["10774764208"] = {{n="Anime-Pixel-Legends",u="https://raw.githubusercontent.com/BadjoClan/Passolini-DIST/main/Anime-Pixel-Legends"}},
 	["10774784939"] = {{n="Shoot-Arrows-For-Animals",u="https://raw.githubusercontent.com/BadjoClan/Passolini-DIST/main/Shoot-Arrows-For-Animals"}},
+	["10775233577"] = {{n="Grow-Wings!",u="https://raw.githubusercontent.com/BadjoClan/Passolini-DIST/main/Grow-Wings!"}},
 	["10775691788"] = {{n="Throw-An-Egg-Into-Space",u="https://raw.githubusercontent.com/BadjoClan/Passolini-DIST/main/Throw-An-Egg-Into-Space"}},
 	["10775965400"] = {{n="Wake-Up-An-Animal",u="https://raw.githubusercontent.com/BadjoClan/Passolini-DIST/main/Wake-Up-An-Animal"}},
 	["10776692342"] = {{n="Snipe-For-Animals",u="https://raw.githubusercontent.com/BadjoClan/Passolini-DIST/main/Snipe-For-Animals"}},
