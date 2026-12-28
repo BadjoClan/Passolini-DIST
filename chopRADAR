@@ -1,0 +1,64 @@
+-- Chop Radar, test sensor: sends this server's mutated trees now, then after each reset
+local URL = "https://chop.akkiwi.com/report"
+local Players, Http = game:GetService("Players"), game:GetService("HttpService")
+local egg = game:GetService("ReplicatedStorage"):WaitForChild("EggGame"):WaitForChild("Trees")
+local zones = workspace:WaitForChild("Lobby"):WaitForChild("TreeZones")
+local send = (syn and syn.request) or (http and http.request) or http_request or request
+
+local function say(text)
+    print("[Radar] " .. text)
+    pcall(function() game:GetService("StarterGui"):SetCore("SendNotification", { Title = "Chop Radar", Text = text, Duration = 12 }) end)
+end
+
+local serverType = "unknown"
+task.spawn(function()
+    pcall(function() serverType = tostring(game:GetService("RobloxReplicatedStorage"):WaitForChild("GetServerType", 5):InvokeServer()) end)
+end)
+
+local function scan()
+    for i = 2, 30, 3 do
+        local point = Vector3.new(127 + 56 * (math.min(i, 29) - 1), 3, 0)
+        task.spawn(function() pcall(function() Players.LocalPlayer:RequestStreamAroundAsync(point, 2) end) end)
+        task.wait(0.1)
+    end
+    local count, special = table.create(29, 0), {}
+    for _ = 1, 12 do
+        for i = 1, 29 do
+            local folder = zones:FindFirstChild("Zone" .. i) and zones["Zone" .. i]:FindFirstChild("Trees")
+            local n, list = 0, {}
+            for _, tree in ipairs(folder and folder:GetChildren() or {}) do
+                if tree:GetAttribute("State") == "Standing" then
+                    n = n + 1
+                    local mutation, giant, pos = tree:GetAttribute("Mutation") or "Normal", tree:GetAttribute("Giant") or 0, tree:GetPivot().Position
+                    if mutation ~= "Normal" or giant > 0 then
+                        table.insert(list, { i, mutation, math.floor(giant), math.floor(pos.X), math.floor(pos.Z), tostring(tree:GetAttribute("TreeId")) })
+                    end
+                end
+            end
+            if n > 0 and n >= count[i] then count[i], special[i] = n, list end
+        end
+        task.wait(0.4)
+    end
+    local trees, seen = {}, 0
+    for i = 1, 29 do
+        if count[i] > 0 then seen = seen + 1 end
+        for _, tree in ipairs(special[i] or {}) do table.insert(trees, tree) end
+    end
+    local ok, reply = pcall(send, {
+        Url = URL, Method = "POST", Headers = { ["Content-Type"] = "application/json" },
+        Body = Http:JSONEncode({
+            job = game.JobId, place = tostring(game.PlaceId), type = serverType, players = #Players:GetPlayers(), max = Players.MaxPlayers,
+            next = (math.floor(workspace:GetServerTimeNow() / 300) + 1) * 300, zones = count, trees = trees,
+        }),
+    })
+    local code = ok and type(reply) == "table" and reply.StatusCode or tostring(reply)
+    say(("%s: %d trees, %d/29 zones, %s, answer %s"):format(code == 200 and "SENT" or "FAILED", #trees, seen, serverType, tostring(code)))
+end
+
+if not send then return say("this executor has no request function") end
+say("started, scanning")
+egg:GetAttributeChangedSignal("CurtainClosed"):Connect(function()
+    if egg:GetAttribute("CurtainClosed") == true then task.wait(3) scan() end
+end)
+scan()
+
