@@ -61,4 +61,3 @@ egg:GetAttributeChangedSignal("CurtainClosed"):Connect(function()
     if egg:GetAttribute("CurtainClosed") == true then task.wait(3) scan() end
 end)
 scan()
-
