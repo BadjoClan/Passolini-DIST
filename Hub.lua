@@ -1,7 +1,7 @@
 --[[
     Passolini HUB -- point d'entree unique
     Genere automatiquement par dev.akkiwi.com, ne pas editer a la main.
-    Build: 2026-12-26 15:40:36
+    Build: 2026-12-29 09:16:10
 ]]
 
 local UI_URL    = "https://raw.githubusercontent.com/csgo1compte-cloud/RayVoidUi/refs/heads/main/RayVoid"
@@ -38,6 +38,7 @@ local MAP = {
 	["10775691788"] = {{n="Throw An Egg Into Space",u="https://raw.githubusercontent.com/BadjoClan/Passolini-DIST/main/Throw-An-Egg-Into-Space"}},
 	["10775965400"] = {{n="Wake Up An Animal",u="https://raw.githubusercontent.com/BadjoClan/Passolini-DIST/main/Wake-Up-An-Animal"}},
 	["10776692342"] = {{n="Snipe For Animals",u="https://raw.githubusercontent.com/BadjoClan/Passolini-DIST/main/Snipe-For-Animals"}},
+	["10777448171"] = {{n="Throw Magnet For Treasure",u="https://raw.githubusercontent.com/BadjoClan/Passolini-DIST/main/Throw-Magnet-For-Treasure"}},
 	["10781798986"] = {{n="Knife For Animals",u="https://raw.githubusercontent.com/BadjoClan/Passolini-DIST/main/Knife-For-Animals"}},
 }
 
